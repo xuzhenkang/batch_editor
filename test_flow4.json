@@ -1,0 +1,464 @@
+{
+  "workflow_id": "2858aa09",
+  "name": "默认工作流",
+  "description": "编码转换->正则替换->文本替换的示例流程",
+  "operations": [
+    {
+      "op_id": "9861f9d7",
+      "op_type": "编码转换",
+      "display_name": "编码转换_UTF-8",
+      "name": "编码转换_9861",
+      "description": "将文件从一种字符编码转换为另一种编码",
+      "params": [
+        {
+          "name": "src_encoding",
+          "display_name": "源编码",
+          "value": "auto",
+          "param_type": "text",
+          "required": true,
+          "description": "原文件编码，auto为自动检测"
+        },
+        {
+          "name": "dst_encoding",
+          "display_name": "目标编码",
+          "value": "utf-8",
+          "param_type": "text",
+          "required": true,
+          "description": "转换后的编码格式"
+        }
+      ],
+      "note": "解决中文乱码问题",
+      "x": 19,
+      "y": 24
+    },
+    {
+      "op_id": "c235f1db",
+      "op_type": "正则替换",
+      "display_name": "正则替换_换行符",
+      "name": "正则替换_c235",
+      "description": "使用正则表达式进行内容替换",
+      "params": [
+        {
+          "name": "pattern",
+          "display_name": "正则模式",
+          "value": "\\r\\n",
+          "param_type": "text",
+          "required": true,
+          "description": "用于匹配的正则表达式"
+        },
+        {
+          "name": "replacement",
+          "display_name": "替换内容",
+          "value": "\\n",
+          "param_type": "text",
+          "required": true,
+          "description": "替换为的内容"
+        },
+        {
+          "name": "ignore_case",
+          "display_name": "忽略大小写",
+          "value": false,
+          "param_type": "boolean",
+          "required": false,
+          "description": "是否忽略大小写"
+        },
+        {
+          "name": "multiline",
+          "display_name": "多行模式",
+          "value": false,
+          "param_type": "boolean",
+          "required": false,
+          "description": "是否启用多行模式"
+        }
+      ],
+      "note": "支持反向引用\\1、\\g<1>等",
+      "x": 194,
+      "y": 25
+    },
+    {
+      "op_id": "9a6776cd",
+      "op_type": "正则替换",
+      "display_name": "正则替换_注释更换",
+      "name": "正则替换_9a67",
+      "description": "使用正则表达式进行内容替换",
+      "params": [
+        {
+          "name": "pattern",
+          "display_name": "正则模式",
+          "value": "\\-\\-(.*)",
+          "param_type": "text",
+          "required": true,
+          "description": "用于匹配的正则表达式"
+        },
+        {
+          "name": "replacement",
+          "display_name": "替换内容",
+          "value": "-- \\1",
+          "param_type": "text",
+          "required": true,
+          "description": "替换为的内容"
+        },
+        {
+          "name": "ignore_case",
+          "display_name": "忽略大小写",
+          "value": false,
+          "param_type": "boolean",
+          "required": false,
+          "description": "是否忽略大小写"
+        },
+        {
+          "name": "multiline",
+          "display_name": "多行模式",
+          "value": false,
+          "param_type": "boolean",
+          "required": false,
+          "description": "是否启用多行模式"
+        }
+      ],
+      "note": "支持反向引用\\1、\\g<1>等",
+      "x": 369,
+      "y": 25
+    },
+    {
+      "op_id": "488af077",
+      "op_type": "文本替换",
+      "display_name": "文本替换_load-Date",
+      "name": "文本替换_488a",
+      "description": "替换文本中的特定字符串",
+      "params": [
+        {
+          "name": "old_text",
+          "display_name": "原字符串",
+          "value": "load-Date",
+          "param_type": "text",
+          "required": true,
+          "description": "要替换的文本"
+        },
+        {
+          "name": "new_text",
+          "display_name": "新字符串",
+          "value": "DATA_DATE",
+          "param_type": "text",
+          "required": true,
+          "description": "替换后的文本"
+        }
+      ],
+      "note": "简单字符串替换",
+      "x": 25,
+      "y": 120
+    },
+    {
+      "op_id": "cf994ac1",
+      "op_type": "文本替换",
+      "display_name": "文本替换_IRIS_ODS.",
+      "name": "文本替换_cf99",
+      "description": "替换文本中的特定字符串",
+      "params": [
+        {
+          "name": "old_text",
+          "display_name": "原字符串",
+          "value": "IRIS_ODS.",
+          "param_type": "text",
+          "required": true,
+          "description": "要替换的文本"
+        },
+        {
+          "name": "new_text",
+          "display_name": "新字符串",
+          "value": "",
+          "param_type": "text",
+          "required": true,
+          "description": "替换后的文本"
+        }
+      ],
+      "note": "简单字符串替换",
+      "x": 193,
+      "y": 120
+    },
+    {
+      "op_id": "3b3d51b2",
+      "op_type": "文本替换",
+      "display_name": "文本替换_IRIS_MID_DD",
+      "name": "文本替换_3b3d",
+      "description": "替换文本中的特定字符串",
+      "params": [
+        {
+          "name": "old_text",
+          "display_name": "原字符串",
+          "value": "IRIS_MID_DD",
+          "param_type": "text",
+          "required": true,
+          "description": "要替换的文本"
+        },
+        {
+          "name": "new_text",
+          "display_name": "新字符串",
+          "value": "dtadb_mid",
+          "param_type": "text",
+          "required": true,
+          "description": "替换后的文本"
+        }
+      ],
+      "note": "简单字符串替换",
+      "x": 368,
+      "y": 121
+    },
+    {
+      "op_id": "faafffe9",
+      "op_type": "文本替换",
+      "display_name": "文本替换_OVERWRITE TABLE",
+      "name": "文本替换_faaf",
+      "description": "替换文本中的特定字符串",
+      "params": [
+        {
+          "name": "old_text",
+          "display_name": "原字符串",
+          "value": "OVERWRITE TABLE",
+          "param_type": "text",
+          "required": true,
+          "description": "要替换的文本"
+        },
+        {
+          "name": "new_text",
+          "display_name": "新字符串",
+          "value": "into",
+          "param_type": "text",
+          "required": true,
+          "description": "替换后的文本"
+        }
+      ],
+      "note": "简单字符串替换",
+      "x": 23,
+      "y": 210
+    },
+    {
+      "op_id": "7fc47eab",
+      "op_type": "文本替换",
+      "display_name": "文本替换_partition",
+      "name": "文本替换_7fc4",
+      "description": "替换文本中的特定字符串",
+      "params": [
+        {
+          "name": "old_text",
+          "display_name": "原字符串",
+          "value": "partition (LOAD_DATE='${loadDate}')",
+          "param_type": "text",
+          "required": true,
+          "description": "要替换的文本"
+        },
+        {
+          "name": "new_text",
+          "display_name": "新字符串",
+          "value": "",
+          "param_type": "text",
+          "required": true,
+          "description": "替换后的文本"
+        }
+      ],
+      "note": "简单字符串替换",
+      "x": 192,
+      "y": 210
+    },
+    {
+      "op_id": "63ec41ba",
+      "op_type": "文本替换",
+      "display_name": "文本替换_loadDate",
+      "name": "文本替换_63ec",
+      "description": "替换文本中的特定字符串",
+      "params": [
+        {
+          "name": "old_text",
+          "display_name": "原字符串",
+          "value": "loadDate",
+          "param_type": "text",
+          "required": true,
+          "description": "要替换的文本"
+        },
+        {
+          "name": "new_text",
+          "display_name": "新字符串",
+          "value": "run_date",
+          "param_type": "text",
+          "required": true,
+          "description": "替换后的文本"
+        }
+      ],
+      "note": "简单字符串替换",
+      "x": 368,
+      "y": 211
+    },
+    {
+      "op_id": "bc5769af",
+      "op_type": "文本替换",
+      "display_name": "文本替换_data_date",
+      "name": "文本替换_bc57",
+      "description": "替换文本中的特定字符串",
+      "params": [
+        {
+          "name": "old_text",
+          "display_name": "原字符串",
+          "value": "data_date",
+          "param_type": "text",
+          "required": true,
+          "description": "要替换的文本"
+        },
+        {
+          "name": "new_text",
+          "display_name": "新字符串",
+          "value": "DATA_DATE",
+          "param_type": "text",
+          "required": true,
+          "description": "替换后的文本"
+        }
+      ],
+      "note": "简单字符串替换",
+      "x": 24,
+      "y": 309
+    },
+    {
+      "op_id": "174cddbf",
+      "op_type": "添加内容",
+      "display_name": "添加内容_文档开头增加模板",
+      "name": "添加内容_174c",
+      "description": "在文本的指定位置添加多行内容",
+      "params": [
+        {
+          "name": "position_type",
+          "display_name": "位置类型",
+          "value": "line_number",
+          "param_type": "list",
+          "required": true,
+          "description": "添加位置的方式"
+        },
+        {
+          "name": "position",
+          "display_name": "位置",
+          "value": "1",
+          "param_type": "text",
+          "required": true,
+          "description": "行号、匹配内容或正则表达式"
+        },
+        {
+          "name": "content",
+          "display_name": "添加内容",
+          "value": "#!/bin/bash\n\nif [ $# -lt 8 ] || [ \"$1\" = \"\" ] || [ \"$2\" = \"\" ] || [ \"$3\" = \"\" ] || [ \"$4\" = \"\" ] || [ \"$5\" = \"\" ] || [ \"$6\" = \"\" ] || [ \"$7\" = \"\" ] || [ \"$8\" = \"\" ]\nthen\necho \"此执行脚本传入的参数不符合要求 <目标表名><数据生效日期><接口文件><数据库名><用户名><密码><数据库服务器><日志路径>\"\nexit 4\nfi\nTbName=$1\nnewValidDate=$2\nsybfaces=$3\nDBSERVER=$4\nDBUSER=$5\nDBPWD=$6\nGB_SRV_NAME=$7\nLOG_PATH=$8\nDATA_DATE=`date -d \"${newValidDate}\" +%Y-%m-%d` #数据日期\nrun_date=${newValidDate}\n\nlogname=${LOG_PATH}/${TbName}.${newValidDate}.log\n\n> $logname\nif [ $? -ne 0 ]\nthen\n    echo \"不能创建$logname\"\n    exit -4\nfi\necho \"脚本开始启动，        [`date  +%Y.%m.%d-%T`]\" \nbegintime=`date  +%Y.%m.%d-%T`\necho \"==****************  sql 开始 **  BeginTime=[$begintime] ***********==\"  >>$logname\necho \"==**************************************************************************==\"  >>$logname\n\nfunction echoErrorLog {\n  logTxt=\"$1\"\n  echo \"[ERROR] [`date \"+%Y-%m-%d %H:%M:%S\"`] ${logTxt}\" | tee -a $logname\n} \n\nfunction echoInfosLog {\n  logTxt=\"$1\"\n  echo \"[INFOS] [`date \"+%Y-%m-%d %H:%M:%S\"`] ${logTxt}\" | tee -a $logname\n}\nfunction runGBaseSQL {\n  gbase_sql=\"$1\"\n  result01=`gbase -u$DBUSER -p$DBPWD -D$DBSERVER -h$GB_SRV_NAME -vvv --column-names=0 <<EOF 2>&1\n  $gbase_sql\nEOF`\n  if [ $? -ne 0 ];then\n    echoErrorLog \"GBASE错误信息 [ $result01 ]\"\n    echoErrorLog \"异常，退出！\"\n    exit -1\n  fi\n  echoInfosLog \"${result01}\"\n}",
+          "param_type": "multiline_text",
+          "required": true,
+          "description": "要添加的多行文本"
+        },
+        {
+          "name": "location",
+          "display_name": "添加位置",
+          "value": "before",
+          "param_type": "list",
+          "required": false,
+          "description": "在匹配位置之前或之后添加"
+        }
+      ],
+      "note": "支持按行号、内容匹配、正则匹配添加，可添加到文末",
+      "x": 189,
+      "y": 307
+    },
+    {
+      "op_id": "11a50be3",
+      "op_type": "添加内容",
+      "display_name": "添加内容_文档结尾增加模板",
+      "name": "添加内容_11a5",
+      "description": "在文本的指定位置添加多行内容",
+      "params": [
+        {
+          "name": "position_type",
+          "display_name": "位置类型",
+          "value": "file_end",
+          "param_type": "list",
+          "required": true,
+          "description": "添加位置的方式"
+        },
+        {
+          "name": "position",
+          "display_name": "位置",
+          "value": "1",
+          "param_type": "text",
+          "required": true,
+          "description": "行号、匹配内容或正则表达式"
+        },
+        {
+          "name": "content",
+          "display_name": "添加内容",
+          "value": "endtime=`date  +%Y.%m.%d-%T`\necho \"==****************  sql 结束 *****************************************==\"  >>$logname\necho \"==****** Begintime=[$begintime] , EndTime=[$endtime] ****==\"  >>$logname\necho \"=*=此脚本运行成功完毕=*=,          `date  +%Y.%m.%d-%T`\"\nexit 0",
+          "param_type": "multiline_text",
+          "required": true,
+          "description": "要添加的多行文本"
+        },
+        {
+          "name": "location",
+          "display_name": "添加位置",
+          "value": "after",
+          "param_type": "list",
+          "required": false,
+          "description": "在匹配位置之前或之后添加"
+        }
+      ],
+      "note": "支持按行号、内容匹配、正则匹配添加，可添加到文末",
+      "x": 366,
+      "y": 308
+    }
+  ],
+  "connections": [
+    {
+      "connection_id": "42a20fab",
+      "source_op_id": "9861f9d7",
+      "target_op_id": "c235f1db"
+    },
+    {
+      "connection_id": "f483aa30",
+      "source_op_id": "c235f1db",
+      "target_op_id": "9a6776cd"
+    },
+    {
+      "connection_id": "14727d8e",
+      "source_op_id": "9a6776cd",
+      "target_op_id": "488af077"
+    },
+    {
+      "connection_id": "32fbe0a8",
+      "source_op_id": "488af077",
+      "target_op_id": "cf994ac1"
+    },
+    {
+      "connection_id": "8716895f",
+      "source_op_id": "cf994ac1",
+      "target_op_id": "3b3d51b2"
+    },
+    {
+      "connection_id": "f585db30",
+      "source_op_id": "3b3d51b2",
+      "target_op_id": "faafffe9"
+    },
+    {
+      "connection_id": "2f0787a2",
+      "source_op_id": "faafffe9",
+      "target_op_id": "7fc47eab"
+    },
+    {
+      "connection_id": "2455737e",
+      "source_op_id": "7fc47eab",
+      "target_op_id": "63ec41ba"
+    },
+    {
+      "connection_id": "62521f53",
+      "source_op_id": "63ec41ba",
+      "target_op_id": "bc5769af"
+    },
+    {
+      "connection_id": "de1441cc",
+      "source_op_id": "bc5769af",
+      "target_op_id": "174cddbf"
+    },
+    {
+      "connection_id": "325da39f",
+      "source_op_id": "174cddbf",
+      "target_op_id": "11a50be3"
+    }
+  ]
+}
